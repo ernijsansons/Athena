@@ -1,0 +1,90 @@
+# ===========================================
+# Athena MoltWork - Dynamic Worker Deployer
+# ===========================================
+
+name = "athena-moltwork"
+main = "src/index.ts"
+compatibility_date = "2024-04-03"
+compatibility_flags = ["nodejs_compat"]
+
+# ===========================================
+# D1 Database
+# ===========================================
+
+[[d1_databases]]
+binding = "DB"
+database_name = "athena-main"
+database_id = "75d30f81-a689-4a58-8e2a-7f1154a0a036"
+
+# ===========================================
+# R2 Bucket (Template Storage)
+# ===========================================
+
+[[r2_buckets]]
+binding = "TEMPLATES"
+bucket_name = "athena-templates"
+
+# ===========================================
+# Service Bindings
+# ===========================================
+
+[[services]]
+binding = "MEMORY_SERVICE"
+service = "athena-memory"
+
+[[services]]
+binding = "LLM_SERVICE"
+service = "athena-llm"
+
+[[services]]
+binding = "JOBS_SERVICE"
+service = "athena-jobs"
+
+# ===========================================
+# Queue Producers
+# ===========================================
+
+[[queues.producers]]
+queue = "athena-deployments"
+binding = "DEPLOY_QUEUE"
+
+[[queues.producers]]
+queue = "athena-notifications"
+binding = "NOTIFICATION_QUEUE"
+
+# ===========================================
+# Queue Consumers
+# ===========================================
+
+[[queues.consumers]]
+queue = "athena-deployments"
+max_batch_size = 5
+max_retries = 3
+dead_letter_queue = "athena-dlq"
+
+# ===========================================
+# Environment Variables
+# ===========================================
+
+[vars]
+ENVIRONMENT = "production"
+DEFAULT_COMPATIBILITY_DATE = "2024-04-03"
+
+# ===========================================
+# Secrets (set via `wrangler secret put`)
+# ===========================================
+# CLOUDFLARE_API_KEY      - Global API Key
+# CLOUDFLARE_EMAIL        - Account email
+# CLOUDFLARE_ACCOUNT_ID   - Account ID
+# DISPATCH_NAMESPACE      - Workers for Platforms namespace
+
+# ===========================================
+# Observability
+# ===========================================
+
+[observability]
+enabled = true
+
+[observability.logs]
+enabled = true
+invocation_logs = true

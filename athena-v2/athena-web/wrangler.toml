@@ -1,0 +1,50 @@
+# ===========================================
+# Athena Web - Browser Rendering Service
+# ===========================================
+
+name = "athena-web"
+main = "src/index.ts"
+compatibility_date = "2024-04-03"
+compatibility_flags = ["nodejs_compat"]
+
+# ===========================================
+# Browser Rendering
+# ===========================================
+
+[browser]
+binding = "BROWSER"
+
+# ===========================================
+# R2 Bucket (for screenshots and PDFs)
+# ===========================================
+
+[[r2_buckets]]
+binding = "SCREENSHOTS"
+bucket_name = "athena-screenshots"
+
+# ===========================================
+# KV Namespace (for session/rate limit management)
+# ===========================================
+
+[[kv_namespaces]]
+binding = "SESSIONS"
+id = "dabdb354805447058804b7a5c56b61b9"
+
+# ===========================================
+# Environment Variables
+# ===========================================
+
+[vars]
+MAX_CONCURRENT_BROWSERS = "5"
+DEFAULT_TIMEOUT_MS = "30000"
+SCREENSHOT_TTL_HOURS = "24"
+USER_AGENT = "AthenaBot/2.0 (+https://erlvinc.com/bot)"
+RESPECT_ROBOTS_TXT = "true"
+MIN_REQUEST_DELAY_MS = "2000"
+
+# ===========================================
+# Observability
+# ===========================================
+
+[observability]
+enabled = true

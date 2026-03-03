@@ -1,0 +1,27 @@
+{
+  "name": "athena-web",
+  "version": "2.0.0",
+  "description": "Athena V2 - Web Service (Browser Rendering)",
+  "main": "src/index.ts",
+  "scripts": {
+    "dev": "wrangler dev",
+    "deploy": "wrangler deploy",
+    "build": "tsc"
+  },
+  "keywords": [
+    "cloudflare",
+    "workers",
+    "browser-rendering",
+    "puppeteer"
+  ],
+  "author": "ERLVINC",
+  "license": "MIT",
+  "devDependencies": {
+    "@cloudflare/workers-types": "^4.20240620.0",
+    "typescript": "^5.5.2",
+    "wrangler": "^3.60.0"
+  },
+  "dependencies": {
+    "@cloudflare/puppeteer": "^0.0.8"
+  }
+}

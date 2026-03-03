@@ -1,0 +1,103 @@
+# ===========================================
+# Athena Core - API Gateway
+# ===========================================
+
+name = "athena-core"
+main = "src/index.ts"
+compatibility_date = "2024-04-03"
+compatibility_flags = ["nodejs_compat"]
+
+# ===========================================
+# D1 Database
+# ===========================================
+
+[[d1_databases]]
+binding = "DB"
+database_name = "athena-main"
+database_id = "75d30f81-a689-4a58-8e2a-7f1154a0a036"
+
+# ===========================================
+# KV Namespace (for caching)
+# ===========================================
+
+[[kv_namespaces]]
+binding = "CACHE"
+id = "bf6820111b5f4511a049ad6745da502f"
+
+# ===========================================
+# Service Bindings (ALL other services)
+# ===========================================
+
+[[services]]
+binding = "LLM_SERVICE"
+service = "athena-llm"
+
+[[services]]
+binding = "MEMORY_SERVICE"
+service = "athena-memory"
+
+[[services]]
+binding = "WEB_SERVICE"
+service = "athena-web"
+
+[[services]]
+binding = "JOBS_SERVICE"
+service = "athena-jobs"
+
+[[services]]
+binding = "AGENTS_SERVICE"
+service = "athena-agents"
+
+[[services]]
+binding = "MOLTWORK_SERVICE"
+service = "athena-moltwork"
+
+# ===========================================
+# Queue Producers
+# ===========================================
+
+[[queues.producers]]
+queue = "athena-tasks"
+binding = "TASK_QUEUE"
+
+[[queues.producers]]
+queue = "athena-notifications"
+binding = "NOTIFICATION_QUEUE"
+
+# ===========================================
+# Environment Variables
+# ===========================================
+
+[vars]
+API_VERSION = "v2"
+MAX_REQUEST_SIZE_MB = "10"
+RATE_LIMIT_PER_MINUTE = "100"
+CORS_ORIGINS = "https://dashboard.erlvinc.com,https://app.erlvinc.com"  # Restrict to allowed origins only
+
+# ===========================================
+# Secrets (set via `wrangler secret put`)
+# ===========================================
+# ADMIN_SECRET
+# JWT_SECRET
+# TELEGRAM_BOT_TOKEN
+# TELEGRAM_CHAT_ID
+
+# ===========================================
+# Routes (Custom Domain)
+# ===========================================
+
+# Uncomment when ready to use custom domain
+# routes = [
+#   { pattern = "api.erlvinc.com", custom_domain = true }
+# ]
+
+# ===========================================
+# Observability
+# ===========================================
+
+[observability]
+enabled = true
+
+[observability.logs]
+enabled = true
+invocation_logs = true

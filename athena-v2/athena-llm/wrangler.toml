@@ -1,0 +1,65 @@
+# ===========================================
+# Athena LLM - AI Gateway Wrapper
+# ===========================================
+
+name = "athena-llm"
+main = "src/index.ts"
+compatibility_date = "2024-04-03"
+compatibility_flags = ["nodejs_compat"]
+
+# ===========================================
+# AI Gateway (native Cloudflare integration)
+# ===========================================
+
+[ai]
+binding = "AI"
+
+# ===========================================
+# D1 Database (for usage tracking)
+# ===========================================
+
+[[d1_databases]]
+binding = "DB"
+database_name = "athena-main"
+database_id = "75d30f81-a689-4a58-8e2a-7f1154a0a036"
+
+# ===========================================
+# Environment Variables
+# ===========================================
+
+[vars]
+AI_GATEWAY_ACCOUNT_ID = "d2897bdebfa128919bd89b265e6a712e"
+AI_GATEWAY_NAME = "athena-gateway"
+DEFAULT_PROVIDER = "deepseek"
+DEFAULT_MODEL = "deepseek-chat"
+MAX_TOKENS_DEFAULT = "2000"
+TEMPERATURE_DEFAULT = "0.7"
+
+# Cache configuration
+CACHE_ENABLED = "true"
+CACHE_TTL_CLASSIFICATION = "3600"    # 1 hour
+CACHE_TTL_FORMATTING = "86400"       # 24 hours
+CACHE_TTL_EXTRACTION = "3600"        # 1 hour
+
+# Rate limits
+RATE_LIMIT_DEEPSEEK = "100"          # per minute
+RATE_LIMIT_KIMI = "50"
+RATE_LIMIT_MINIMAX = "30"
+
+# ===========================================
+# Secrets (set via `wrangler secret put`)
+# ===========================================
+# DEEPSEEK_API_KEY
+# KIMI_API_KEY
+# MINIMAX_API_KEY
+
+# ===========================================
+# Observability
+# ===========================================
+
+[observability]
+enabled = true
+
+[observability.logs]
+enabled = true
+invocation_logs = true

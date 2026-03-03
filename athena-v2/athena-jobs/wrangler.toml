@@ -1,0 +1,137 @@
+# ===========================================
+# Athena Jobs - Queue Consumers + Workflows
+# ===========================================
+
+name = "athena-jobs"
+main = "src/index.ts"
+compatibility_date = "2024-04-03"
+compatibility_flags = ["nodejs_compat"]
+
+# ===========================================
+# D1 Database
+# ===========================================
+
+[[d1_databases]]
+binding = "DB"
+database_name = "athena-main"
+database_id = "75d30f81-a689-4a58-8e2a-7f1154a0a036"
+
+# ===========================================
+# Service Bindings
+# ===========================================
+
+[[services]]
+binding = "LLM_SERVICE"
+service = "athena-llm"
+
+[[services]]
+binding = "MEMORY_SERVICE"
+service = "athena-memory"
+
+[[services]]
+binding = "WEB_SERVICE"
+service = "athena-web"
+
+# ===========================================
+# Queue Producers
+# ===========================================
+
+[[queues.producers]]
+queue = "athena-tasks"
+binding = "TASK_QUEUE"
+
+[[queues.producers]]
+queue = "athena-notifications"
+binding = "NOTIFICATION_QUEUE"
+
+[[queues.producers]]
+queue = "athena-llm-requests"
+binding = "LLM_QUEUE"
+
+[[queues.producers]]
+queue = "athena-web-requests"
+binding = "WEB_QUEUE"
+
+# ===========================================
+# Queue Consumers with DLQs
+# ===========================================
+
+[[queues.consumers]]
+queue = "athena-tasks"
+max_batch_size = 10
+max_retries = 3
+dead_letter_queue = "athena-dlq"
+max_batch_timeout = 30
+
+[[queues.consumers]]
+queue = "athena-notifications"
+max_batch_size = 50
+max_retries = 3
+dead_letter_queue = "athena-dlq"
+
+[[queues.consumers]]
+queue = "athena-llm-requests"
+max_batch_size = 5
+max_retries = 3
+dead_letter_queue = "athena-dlq"
+
+[[queues.consumers]]
+queue = "athena-web-requests"
+max_batch_size = 3
+max_retries = 2
+dead_letter_queue = "athena-dlq"
+
+[[queues.consumers]]
+queue = "athena-dlq"
+max_batch_size = 5
+max_retries = 0
+
+# ===========================================
+# R2 Buckets
+# ===========================================
+
+[[r2_buckets]]
+binding = "RESULTS"
+bucket_name = "athena-results"
+
+[[r2_buckets]]
+binding = "ARCHIVE"
+bucket_name = "athena-archive"
+
+[[r2_buckets]]
+binding = "BACKUPS"
+bucket_name = "athena-backups"
+
+# ===========================================
+# Scheduled Tasks (Cron Triggers)
+# ===========================================
+
+[triggers]
+crons = ["0 0 * * *", "0 2 * * *", "0 8 * * *", "*/5 * * * *"]
+# 0 0 * * * = Daily backup at midnight UTC
+# 0 2 * * * = OpenClaw update check at 2am UTC
+# 0 8 * * * = Daily briefing at 8am UTC
+# */5 * * * * = Health check every 5 minutes
+
+# ===========================================
+# Environment Variables
+# ===========================================
+
+[vars]
+MAX_TASK_RETRIES = "3"
+DLQ_BATCH_SIZE = "5"
+BACKUP_RETENTION_DAYS = "30"
+HEALTH_CHECK_INTERVAL_MINUTES = "5"
+
+# ===========================================
+# Secrets (set via `wrangler secret put`)
+# ===========================================
+# TELEGRAM_BOT_TOKEN
+# TELEGRAM_CHAT_ID
+
+# ===========================================
+# Observability
+# ===========================================
+
+[observability]
+enabled = true

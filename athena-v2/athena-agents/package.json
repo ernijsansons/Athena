@@ -1,0 +1,20 @@
+{
+  "name": "athena-agents",
+  "version": "2.0.0",
+  "description": "Athena V2 - Agents Service (Durable Objects with Agents SDK)",
+  "main": "src/index.ts",
+  "scripts": {
+    "dev": "wrangler dev",
+    "deploy": "wrangler deploy",
+    "build": "tsc"
+  },
+  "keywords": ["cloudflare", "workers", "durable-objects", "agents-sdk"],
+  "author": "ERLVINC",
+  "license": "MIT",
+  "devDependencies": {
+    "@cloudflare/workers-types": "^4.20240620.0",
+    "typescript": "^5.5.2",
+    "wrangler": "^3.60.0"
+  },
+  "dependencies": {}
+}
