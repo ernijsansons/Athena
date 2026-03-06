@@ -5,7 +5,7 @@
 ✅ Gateway exists: `athena-gateway`
 ✅ Gateway token created: `rtkK2NimQP75_CAOm5T0ltyVtILMtC7uXsg8NqvO`
 ✅ DeepSeek key stored in BYOK
-✅ DeepSeek API key works directly: `sk-e11b74a937d642e4a91d1a254b673433`
+✅ DeepSeek API key works directly: `YOUR_DEEPSEEK_API_KEY`
 ❌ Gateway requests fail with "Unauthorized"
 
 ## Problem
@@ -44,7 +44,7 @@ Once you've changed the auth method, test with:
 
 ```bash
 curl -X POST "https://gateway.ai.cloudflare.com/v1/d2897bdebfa128919bd89b265e6a712e/athena-gateway/openai/v1/chat/completions" \
-  -H "Authorization: Bearer sk-e11b74a937d642e4a91d1a254b673433" \
+  -H "Authorization: Bearer YOUR_DEEPSEEK_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{"model": "deepseek-chat", "messages": [{"role": "user", "content": "Hello"}]}'
 ```

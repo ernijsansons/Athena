@@ -21,7 +21,7 @@ You should already have the modal open in your screenshot. Follow these steps:
 4. Add DeepSeek credentials:
    - **Provider:** Select "OpenAI Compatible" or "Custom"
    - **Provider Name:** `deepseek` or `DeepSeek`
-   - **API Key:** `sk-e11b74a937d642e4a91d1a254b673433`
+   - **API Key:** `YOUR_DEEPSEEK_API_KEY`
    - **Base URL:** `https://api.deepseek.com/v1` (if asked)
 
 5. Click **"Save"**
@@ -57,7 +57,7 @@ If you don't want to store keys, you can pass the API key in each request:
 
 ```bash
 curl -X POST "https://gateway.ai.cloudflare.com/v1/d2897bdebfa128919bd89b265e6a712e/athena-gateway/openai/v1/chat/completions" \
-  -H "Authorization: Bearer sk-e11b74a937d642e4a91d1a254b673433" \
+  -H "Authorization: Bearer YOUR_DEEPSEEK_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
     "model": "deepseek-chat",

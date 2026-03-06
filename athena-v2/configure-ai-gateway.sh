@@ -98,7 +98,7 @@ GATEWAY_ENDPOINT="https://gateway.ai.cloudflare.com/v1/$ACCOUNT_ID/$GATEWAY_NAME
 echo -e "${CYAN}Endpoint: $GATEWAY_ENDPOINT${NC}"
 
 TEST_RESPONSE=$(curl -s -X POST "$GATEWAY_ENDPOINT" \
-    -H "Authorization: Bearer sk-e11b74a937d642e4a91d1a254b673433" \
+    -H "Authorization: Bearer YOUR_DEEPSEEK_API_KEY" \
     -H "Content-Type: application/json" \
     -d '{
         "model": "deepseek-chat",

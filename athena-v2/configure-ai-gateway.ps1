@@ -113,7 +113,7 @@ $gatewayEndpoint = "https://gateway.ai.cloudflare.com/v1/$AccountId/$GatewayName
 Write-Info "Endpoint: $gatewayEndpoint"
 
 $testHeaders = @{
-    "Authorization" = "Bearer sk-e11b74a937d642e4a91d1a254b673433"
+    "Authorization" = "Bearer YOUR_DEEPSEEK_API_KEY"
     "Content-Type" = "application/json"
 }
 

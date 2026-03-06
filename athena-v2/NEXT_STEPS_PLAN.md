@@ -134,7 +134,7 @@ Go to: AI > AI Gateway > athena-gateway
 ```bash
 # Test the gateway endpoint
 curl -X POST https://gateway.ai.cloudflare.com/v1/d2897bdebfa128919bd89b265e6a712e/athena-gateway/openai/v1/chat/completions \
-  -H "Authorization: Bearer sk-e11b74a937d642e4a91d1a254b673433" \
+  -H "Authorization: Bearer YOUR_DEEPSEEK_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
     "model": "deepseek-chat",
@@ -751,13 +751,13 @@ curl https://athena-jobs.ernijs-ansons.workers.dev/trigger-health-check
 ### Issue: Telegram Notifications Not Sending
 ```bash
 # Verify bot token
-curl https://api.telegram.org/bot8502154912:AAGAKr11FPWakRFDwqdV_FuseGpUgH8drbw/getMe
+curl https://api.telegram.org/botYOUR_TELEGRAM_BOT_TOKEN/getMe
 
 # Test notification queue
 npx wrangler tail athena-jobs --format=pretty | grep "notification"
 
 # Manually send test notification
-curl -X POST https://api.telegram.org/bot8502154912:AAGAKr11FPWakRFDwqdV_FuseGpUgH8drbw/sendMessage \
+curl -X POST https://api.telegram.org/botYOUR_TELEGRAM_BOT_TOKEN/sendMessage \
   -d "chat_id=5094256546" \
   -d "text=Test from Claude" \
   -d "parse_mode=Markdown"
@@ -826,8 +826,8 @@ curl -X POST https://athena-core.ernijs-ansons.workers.dev/api/v2/agents/message
 
 ### Credentials
 - **ADMIN_SECRET:** VL9AFehVeHZoqpbvzHx/YDKgnnwrUE+kRaRN9iLqIKw=
-- **DEEPSEEK_API_KEY:** sk-e11b74a937d642e4a91d1a254b673433
-- **TELEGRAM_BOT_TOKEN:** 8502154912:AAGAKr11FPWakRFDwqdV_FuseGpUgH8drbw
+- **DEEPSEEK_API_KEY:** YOUR_DEEPSEEK_API_KEY
+- **TELEGRAM_BOT_TOKEN:** YOUR_TELEGRAM_BOT_TOKEN
 - **TELEGRAM_CHAT_ID:** 5094256546
 
 ---

@@ -67,7 +67,7 @@ After creation, test it works:
 
 ```bash
 curl -X POST "https://gateway.ai.cloudflare.com/v1/d2897bdebfa128919bd89b265e6a712e/athena-gateway/openai/v1/chat/completions" \
-  -H "Authorization: Bearer sk-e11b74a937d642e4a91d1a254b673433" \
+  -H "Authorization: Bearer YOUR_DEEPSEEK_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
     "model": "deepseek-chat",

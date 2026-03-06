@@ -7,7 +7,7 @@ Configure the Cloudflare AI Gateway to work with Athena V2's LLM service, enabli
 
 ### What Works ✅
 - All 6 Athena V2 services deployed successfully
-- DeepSeek API key works (tested: `sk-e11b74a937d642e4a91d1a254b673433`)
+- DeepSeek API key works (tested: `YOUR_DEEPSEEK_API_KEY`)
 - Direct API calls to DeepSeek successful
 - Database, queues, and all infrastructure operational
 
@@ -49,7 +49,7 @@ Based on what you find, configure the gateway to support these use cases:
 ```bash
 curl -X POST "https://gateway.ai.cloudflare.com/v1/d2897bdebfa128919bd89b265e6a712e/athena-gateway/[CORRECT_PATH]/chat/completions" \
   -H "Content-Type: application/json" \
-  -H "[CORRECT_AUTH_HEADER]: Bearer sk-e11b74a937d642e4a91d1a254b673433" \
+  -H "[CORRECT_AUTH_HEADER]: Bearer YOUR_DEEPSEEK_API_KEY" \
   -d '{
     "model": "deepseek-chat",
     "messages": [{"role": "user", "content": "What is 2+2?"}],

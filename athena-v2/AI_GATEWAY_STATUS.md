@@ -36,7 +36,7 @@ const endpoint = `https://gateway.ai.cloudflare.com/v1/${env.AI_GATEWAY_ACCOUNT_
 **Request:**
 ```bash
 curl -X POST https://gateway.ai.cloudflare.com/v1/d2897bdebfa128919bd89b265e6a712e/athena-gateway/openai/v1/chat/completions \
-  -H "Authorization: Bearer sk-e11b74a937d642e4a91d1a254b673433" \
+  -H "Authorization: Bearer YOUR_DEEPSEEK_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{"model": "deepseek-chat", "messages": [{"role": "user", "content": "Say hello"}]}'
 ```
@@ -150,7 +150,7 @@ https://gateway.ai.cloudflare.com/v1/{account_id}/{gateway_name}/openai/v1/chat/
 **Current Credentials:**
 - **Account ID:** d2897bdebfa128919bd89b265e6a712e
 - **Gateway Name:** athena-gateway
-- **DeepSeek API Key:** sk-e11b74a937d642e4a91d1a254b673433
+- **DeepSeek API Key:** YOUR_DEEPSEEK_API_KEY
 
 **Files to Update:**
 - `athena-llm/src/index.ts` (lines 123-135) - Switch from direct to gateway
@@ -163,7 +163,7 @@ https://gateway.ai.cloudflare.com/v1/{account_id}/{gateway_name}/openai/v1/chat/
 **Test Direct API (currently working):**
 ```bash
 curl -X POST https://api.deepseek.com/v1/chat/completions \
-  -H "Authorization: Bearer sk-e11b74a937d642e4a91d1a254b673433" \
+  -H "Authorization: Bearer YOUR_DEEPSEEK_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{"model": "deepseek-chat", "messages": [{"role": "user", "content": "Say hello"}]}'
 ```
@@ -171,7 +171,7 @@ curl -X POST https://api.deepseek.com/v1/chat/completions \
 **Test AI Gateway (needs configuration):**
 ```bash
 curl -X POST https://gateway.ai.cloudflare.com/v1/d2897bdebfa128919bd89b265e6a712e/athena-gateway/openai/v1/chat/completions \
-  -H "Authorization: Bearer sk-e11b74a937d642e4a91d1a254b673433" \
+  -H "Authorization: Bearer YOUR_DEEPSEEK_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{"model": "deepseek-chat", "messages": [{"role": "user", "content": "Say hello"}]}'
 ```
